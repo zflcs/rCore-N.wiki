@@ -11,7 +11,7 @@
 
 此外，未来在完全实现了异步系统调用，协程不会阻塞在内核态之后，会考虑只对每个进程提供一个内核栈，达到更小的资源开销。
 
-## 重要适配点
+## 几个适配点
 内核线程的结构和 [rCore-Tutorial ch8](http://rcore-os.cn/rCore-Tutorial-Book-v3/chapter8/index.html) 基本相似，但是rCore-N中对用户态中断的处理是进程级别的；此外，[rCore-Tutorial ch8](http://rcore-os.cn/rCore-Tutorial-Book-v3/chapter8/index.html) 没有考虑到多核环境下的Race Condition问题，因此就几个主要适配点简单说明一下。
 
 ### 1. 适配用户态中断
