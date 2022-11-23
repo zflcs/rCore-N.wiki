@@ -11,7 +11,7 @@
 
 此外，未来在完全实现了异步系统调用，协程不会阻塞在内核态之后，会考虑只对每个进程提供一个内核栈，达到更小的资源开销。
 
-## 几个适配点
+## 重要适配点
 内核线程的结构和 [rCore-Tutorial ch8](http://rcore-os.cn/rCore-Tutorial-Book-v3/chapter8/index.html) 基本相似，但是rCore-N中对用户态中断的处理是进程级别的；此外，[rCore-Tutorial ch8](http://rcore-os.cn/rCore-Tutorial-Book-v3/chapter8/index.html) 没有考虑到多核环境下的Race Condition问题，因此就几个主要适配点简单说明一下。
 
 ### 1. 适配用户态中断
@@ -45,7 +45,7 @@ pub fn restore_user_trap_info(&mut self) {
 ```
 
 
-### 多核环境下的Race Condition
+### 2.多核环境下的Race Condition
 在多核环境下，往往存在多个CPU同时执行同一个进程中的不同线程的情况，它们可能同时进入内核执行相关代码。因此可能会产生很多Race Condition，以下是我们开开发过程中遇到的几个典型的问题和一些心得。
 - 为了避免死锁，我们约定在获取 `task_inner` 之前要先获取 `process_inner`，以相同的顺序获取锁，防止死锁发生。
 - 只有在将每个线程的所有上下文都设置完成后再加入就绪队列中进行调度。
